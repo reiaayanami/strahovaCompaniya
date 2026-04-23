@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.javafxproject.MainController"
+            stylesheets="/org/example/javafxproject/styles.css">
+
+    <top>
+        <HBox spacing="15" alignment="CENTER_LEFT" styleClass="header">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label text="🏢 Страхова Компанія" styleClass="header-title"/>
+            <Label text="Система управління договорами" styleClass="header-subtitle"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="📤 Експорт у .txt" onAction="#exportToTxt" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" prefWidth="225" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+            <VBox spacing="6" styleClass="sidebar" prefWidth="205">
+                <padding><Insets top="16" right="12" bottom="16" left="12"/></padding>
+
+                <Label text="НАВІГАЦІЯ" styleClass="sidebar-title"/>
+                <Button text="📋 Всі договори"      onAction="#showAllContracts"    styleClass="nav-button" maxWidth="Infinity"/>
+                <Button text="✅ Активні договори"   onAction="#showActiveContracts"  styleClass="nav-button" maxWidth="Infinity"/>
+                <Button text="❌ Закінчені договори" onAction="#showExpiredContracts" styleClass="nav-button" maxWidth="Infinity"/>
+                <Button text="📂 Типи страхування"   onAction="#showInsuranceTypes"   styleClass="nav-button" maxWidth="Infinity"/>
+                <Button text="📊 Звіти"              onAction="#showReports"          styleClass="nav-button" maxWidth="Infinity"/>
+
+                <Separator/>
+
+                <Label text="ПОШУК" styleClass="sidebar-title"/>
+                <TextField fx:id="searchField" promptText="Пошук..." styleClass="search-field"/>
+
+                <Label text="ФІЛЬТР ЗА ФІЛІЄЮ" styleClass="sidebar-title"/>
+                <ComboBox fx:id="filterCombo" onAction="#applyFilter" maxWidth="Infinity"/>
+
+                <Separator/>
+
+                <Label text="НОВИЙ ДОГОВІР" styleClass="sidebar-title"/>
+
+                <Label text="Дата укладення:" styleClass="form-label"/>
+                <DatePicker fx:id="datePicker" maxWidth="Infinity"/>
+
+                <Label text="Страхова сума (₴):" styleClass="form-label"/>
+                <TextField fx:id="txtAmount" promptText="Наприклад: 50000"/>
+
+                <Label text="Тарифна ставка (%):" styleClass="form-label"/>
+                <TextField fx:id="txtRate" promptText="Наприклад: 2.5"/>
+
+                <Label text="Філія:" styleClass="form-label"/>
+                <ComboBox fx:id="comboBranch" maxWidth="Infinity" promptText="Оберіть філію"/>
+
+                <Label text="Вид страхування:" styleClass="form-label"/>
+                <ComboBox fx:id="comboType" maxWidth="Infinity" promptText="Оберіть вид"/>
+
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="Премія:" styleClass="form-label"/>
+                    <Label fx:id="lblPremium" text="0.00 ₴" styleClass="premium-label"/>
+                </HBox>
+
+                <Button text="💾 Зберегти договір" onAction="#handleSaveContract"
+                        styleClass="primary-button" maxWidth="Infinity"/>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <TabPane>
+
+            <Tab text="📋 Список договорів" closable="false">
+                <VBox spacing="10">
+                    <padding><Insets top="15" right="15" bottom="10" left="15"/></padding>
+                    <Label text="Список договорів страхування" styleClass="section-title"/>
+                    <TableView fx:id="contractsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn text="№"               fx:id="colId"      prefWidth="50"/>
+                            <TableColumn text="Дата"            fx:id="colDate"     prefWidth="105"/>
+                            <TableColumn text="Філія"           fx:id="colBranch"   prefWidth="175"/>
+                            <TableColumn text="Вид страхування" fx:id="colType"     prefWidth="200"/>
+                            <TableColumn text="Сума (₴)"        fx:id="colAmount"   prefWidth="105"/>
+                            <TableColumn text="Ставка (%)"      fx:id="colRate"     prefWidth="90"/>
+                            <TableColumn text="Премія (₴)"      fx:id="colPremium"  prefWidth="105"/>
+                        </columns>
+                        <placeholder><Label text="Немає даних"/></placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="📊 Аналітика" closable="false">
+                <VBox spacing="15">
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                    <Label text="Фінансова аналітика" styleClass="section-title"/>
+                    <HBox spacing="15">
+                        <PieChart fx:id="pieChart" prefWidth="380" prefHeight="320"
+                                  title="Договори за типом страхування" HBox.hgrow="ALWAYS"/>
+                        <BarChart fx:id="barChart" prefWidth="380" prefHeight="320"
+                                  title="Загальна сума по філіях" HBox.hgrow="ALWAYS">
+                            <xAxis><CategoryAxis label="Філія"/></xAxis>
+                            <yAxis><NumberAxis label="Сума (₴)"/></yAxis>
+                        </BarChart>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar">
+            <padding><Insets top="6" right="20" bottom="6" left="20"/></padding>
+            <Label fx:id="statusLabel" text="Готово" styleClass="status-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="JavaFX Страхова Компанія v1.0" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
